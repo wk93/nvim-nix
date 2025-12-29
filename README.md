@@ -1,63 +1,3 @@
-<!-- markdownlint-disable -->
-<br />
-<div align="center">
-  <a href="https://github.com/nix-community/kickstart-nix.nvim">
-    <img src="./nvim-nix.svg" alt="kickstart-nix.nvim">
-  </a>
-  <!-- TODO: -->
-  <!-- <p align="center"> -->
-    <!-- <br /> -->
-    <!-- TODO: -->
-    <!-- <a href="./nvim/doc/kickstart-nix.txt"><strong>Explore the docs »</strong></a> -->
-    <!-- <br /> -->
-    <!-- <br /> -->
-    <!-- <a href="https://github.com/nix-community/kickstart-nix.nvim/issues/new?assignees=&labels=bug&projects=&template=bug_report.yml">Report Bug</a> -->
-    <!-- · -->
-    <!-- <a href="https://github.com/nix-community/kickstart-nix.nvim/issues/new?assignees=&labels=enhancement&projects=&template=feature_request.yml">Request Feature</a> -->
-    <!-- · -->
-    <!-- <a href="https://github.com/nix-community/kickstart-nix.nvim/discussions/new?category=q-a">Ask Question</a> -->
-  <!-- </p> -->
-  <p>❄️</p>
-  <p>
-    <strong>
-      A dead simple <a href="https://nixos.org/">Nix</a> flake template repository</br>
-      for <a href="https://neovim.io/">Neovim</a> 
-    </strong>
-  </p>
-
-[![Neovim][neovim-shield]][neovim-url]
-[![Nix][nix-shield]][nix-url]
-[![Lua][lua-shield]][lua-url]
-
-[![GPL2 License][license-shield]][license-url]
-[![Issues][issues-shield]][issues-url]
-</div>
-<!-- markdownlint-restore -->
-
-![](https://github.com/nix-community/kickstart-nix.nvim/assets/12857160/84faa268-82de-4401-acf3-efddc26dd58a)
-
-## :grey_question: Why kickstart-nix.nvim
-
-If Nix and Neovim have one thing in common,
-it's that many new users don't know where to get started.
-Most Nix-based Neovim setups assume deep expertise in both realms,
-abstracting away Neovim's core functionalities
-as well as the Nix internals used to build a Neovim config. 
-Frameworks and module-based DSLs are opinionated and difficult to diverge from
-with one's own modifications.
-
-`kickstart-nix.nvim` is different: 
-It's geared for users of all levels,
-making the migration of Neovim configurations to Nix straightforward.
-This project aims to be as simple as possible, while allowing
-for maximum flexibility.
-
-> [!NOTE]
->
-> Similar to [`kickstart.nvim`](https://github.com/nvim-lua/kickstart.nvim),
-> this repository is meant to be used by **you** to begin your
-> **Nix**/Neovim journey; remove the things you don't use and add what you miss.
-
 ## :milky_way: Philosophy
 
 - KISS principle with sane defaults.
@@ -66,14 +6,15 @@ for maximum flexibility.
 - Configuration entirely in Lua[^1] (Vimscript is also possible).
   This makes it easy to migrate from non-nix dotfiles.
 - Use Neovim's built-in loading mechanisms. See:
-    - [`:h initialization`](https://neovim.io/doc/user/starting.html#initialization)
-    - [`:h runtimepath`](https://neovim.io/doc/user/options.html#'runtimepath')
-    - [`:h packadd`](https://neovim.io/doc/user/repeat.html#%3Apackadd)
+  - [`:h initialization`](https://neovim.io/doc/user/starting.html#initialization)
+  - [`:h runtimepath`](https://neovim.io/doc/user/options.html#'runtimepath')
+  - [`:h packadd`](https://neovim.io/doc/user/repeat.html#%3Apackadd)
 - Use Neovim's built-in LSP client, with Nix managing language servers.
 
-[^1]: The absence of a Nix module DSL for Neovim configuration is deliberate.
-      If you were to copy the `nvim` directory to `$XDG_CONFIG_HOME`,
-      and install the plugins, it would work out of the box.
+[^1]:
+    The absence of a Nix module DSL for Neovim configuration is deliberate.
+    If you were to copy the `nvim` directory to `$XDG_CONFIG_HOME`,
+    and install the plugins, it would work out of the box.
 
 ## :star2: Features
 
@@ -97,56 +38,19 @@ nix run "github:nix-community/kickstart-nix.nvim"
 ## :books: Usage
 
 1. Click on [Use this template](https://github.com/nix-community/kickstart-nix.nvim/generate)
-to start a repo based on this template. **Do _not_ fork it**.
+   to start a repo based on this template. **Do _not_ fork it**.
 1. Add/remove plugins to/from the [Neovim overlay](./nix/neovim-overlay.nix).
 1. Add/remove plugin configs to/from the `nvim/plugin` directory.
 1. Modify as you wish (you will probably want to add a color theme, ...).
    See: [Design](#robot-design).
 1. You can create more than one package using the `mkNeovim` function by
-    - Passing different plugin lists.
-    - Adding `ignoreConfigRegexes` (e.g. `= [ "^ftplugin/.*.lua" ]`).
+   - Passing different plugin lists.
+   - Adding `ignoreConfigRegexes` (e.g. `= [ "^ftplugin/.*.lua" ]`).
 
 > [!TIP]
 >
 > The nix and lua files contain comments explaining
 > what everything does in detail.
-
-## :zap: Installation
-
-### :snowflake: NixOS (with flakes)
-
-1. Add your flake to your NixOS flake inputs.
-1. Add the overlay provided by this flake.
-
-```nix
-nixpkgs.overlays = [
-    # replace <kickstart-nix-nvim> with the name you chose
-    <kickstart-nix-nvim>.overlays.default
-];
-```
-
-You can then add the overlay's output(s) to the `systemPackages`:
-
-```nix
-environment.systemPackages = with pkgs; [
-    nvim-pkg # The default package added by the overlay
-];
-```
-
-> [!IMPORTANT]
->
-> This flake uses `nixpkgs.wrapNeovimUnstable`, which has an
-> unstable signature. If you set `nixpkgs.follows = "nixpkgs";`
-> when importing this into your flake.nix, it may break.
-> Especially if your nixpkgs input pins a different branch.
-
-### :penguin: Non-NixOS
-
-With Nix installed (flakes enabled), from the repo root:
-
-```console
-nix profile install .#nvim
-```
 
 ## :robot: Design
 
@@ -267,19 +171,20 @@ A quick and easy way to test your changes:
 - Run `nix run /path/to/neovim/#nvim`
   or `nix run /path/to/neovim/#nvim -- <nvim-args>`
 
-[^2]: When adding new files, nix flakes won't pick them up unless they
-      have been committed or staged.
+[^2]:
+    When adding new files, nix flakes won't pick them up unless they
+    have been committed or staged.
 
 This requires a rebuild of the `nvim` derivation, but has the advantage
 that if anything breaks, it's only broken during your test run.
 
 When developing locally you might want to have a faster feedback loop.
-Normally the whole Neovim configuration is copied into the store and 
+Normally the whole Neovim configuration is copied into the store and
 the wrapper which nix generates for the derivation calls `nvim`
-with `-u /nix/store/path/to/generated-init.lua`. 
-We can deactivate this behavior with `wrapRc = false`, so that the 
-config is loaded from `$XDG_CONFIG_HOME/$NVIM_APPNAME`[^3], where 
-`$NVIM_APPNAME` defaults to `nvim` if the `appName` attribute is not set 
+with `-u /nix/store/path/to/generated-init.lua`.
+We can deactivate this behavior with `wrapRc = false`, so that the
+config is loaded from `$XDG_CONFIG_HOME/$NVIM_APPNAME`[^3], where
+`$NVIM_APPNAME` defaults to `nvim` if the `appName` attribute is not set
 in the `mkNeovim` function.
 
 The Flake exposes a dev shell with a `nvim-dev` package. The lua configuration in `./nvim`
@@ -288,45 +193,4 @@ is automatically symlinked to `~/.config/nvim-dev`.
 After activating the shell with `nix develop` or [nix-direnv](https://github.com/nix-community/nix-direnv)
 you can run Neovim with `nvim-dev` to automatically reload your lua configuration. All Nix changes still require a rebuild.
 
-
 [^3]: Assuming Linux. Refer to `:h initialization` for Darwin.
-
-
-## :link: Alternative / similar projects
-
-- [`kickstart.nvim`](https://github.com/nvim-lua/kickstart.nvim):
-  Single-file Neovim configuration template with a similar philosophy to this project.
-  Does not use Nix to manage plugins.
-- [`neovim-flake`](https://github.com/jordanisaacs/neovim-flake):
-  Configured using a Nix module DSL.
-- [`NixVim`](https://github.com/nix-community/nixvim):
-  A module system for Neovim, with a focus on plugin configs.
-- [`nixCats-nvim`](https://github.com/BirdeeHub/nixCats-nvim):
-  A project that organises plugins into categories.
-  It also separates lua and nix configuration.
-- [`lz.n`](https://github.com/nvim-neorocks/lz.n):
-  A plugin-manager agnostic Lua library for lazy-loading plugins.
-  Can be used with Nix.
-
-> [!NOTE]
->
-> When comparing with projects in the "non-Nix world", this
-> repository would be more comparable to `kickstart.nvim` (hence the name),
-> while the philosophies of `neovim-flake` and `NixVim` are more in line with
-> a Neovim distribution like [`LunarVim`](https://www.lunarvim.org/)
-> or [`LazyVim`](https://www.lazyvim.org/)
-> (though they are far more minimal by default).
-
-<!-- MARKDOWN LINKS & IMAGES -->
-[neovim-shield]: https://img.shields.io/badge/NeoVim-%2357A143.svg?&style=for-the-badge&logo=neovim&logoColor=white
-[neovim-url]: https://neovim.io/
-[nix-shield]: https://img.shields.io/badge/nix-0175C2?style=for-the-badge&logo=NixOS&logoColor=white
-[nix-url]: https://nixos.org/
-[lua-shield]: https://img.shields.io/badge/lua-%232C2D72.svg?style=for-the-badge&logo=lua&logoColor=white
-[lua-url]: https://www.lua.org/
-[license-shield]: https://img.shields.io/github/license/nix-community/kickstart-nix.nvim.svg?style=for-the-badge
-[license-url]: https://github.com/nix-community/kickstart-nix.nvim/blob/master/LICENSE
-[issues-shield]: https://img.shields.io/github/issues/nix-community/kickstart-nix.nvim.svg?style=for-the-badge
-[issues-url]: https://github.com/nix-community/kickstart-nix.nvim/issues
-[license-shield]: https://img.shields.io/github/license/nix-community/kickstart-nix.nvim.svg?style=for-the-badge
-[license-url]: https://github.com/nix-community/kickstart-nix.nvim/blob/master/LICENSE
