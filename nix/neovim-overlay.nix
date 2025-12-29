@@ -32,13 +32,15 @@ with final.pkgs.lib; let
     # https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=vimPlugins
     nvim-treesitter.withAllGrammars
 
-    tokyonight-nvim
+    tokyonight-nvim # theme
+    conform-nvim # formatter
   ];
 
   extraPackages = with pkgs; [
-    # language servers, etc.
-    lua-language-server
+    lua-language-server # lua LSP
+    stylua # lua formatter
     nil # nix LSP
+    alejandra # nix formatter
   ];
 in {
   # This is the neovim derivation
